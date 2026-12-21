@@ -14,7 +14,9 @@ Enter
 Sleep 500ms
 Show
 
+Hide
 Type "bash scripts/project.sh"
 Enter
+Show
 Wait+Line@90s />$/
 Sleep 3s
