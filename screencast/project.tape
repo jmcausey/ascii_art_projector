@@ -16,5 +16,5 @@ Show
 
 Type "bash scripts/project.sh"
 Enter
-Wait+Line@90s /Artwork render complete\./
+Wait+Line@90s />$/
 Sleep 3s
