@@ -14,9 +14,7 @@ Enter
 Sleep 500ms
 Show
 
-Type "printf '$ cat RANDOM | pv -qL 30 | lolcat\\n\\n'"
-Enter
-Sleep 500ms
 Type "bash scripts/project.sh"
 Enter
-Sleep 4s
+Wait+Line@90s /Artwork render complete\./
+Sleep 3s
