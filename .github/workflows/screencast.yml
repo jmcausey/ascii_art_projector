@@ -36,8 +36,7 @@ jobs:
       - name: Install terminal recording tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg ttyd pv ruby
-          sudo gem install lolcat
+          sudo apt-get install -y ffmpeg ttyd pv lolcat
 
       - name: Install VHS
         run: |
