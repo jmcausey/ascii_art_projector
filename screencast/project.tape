@@ -15,8 +15,8 @@ Sleep 500ms
 Show
 
 Hide
-Type "bash scripts/project.sh"
+Type "bash scripts/project.sh && echo ART_RENDER_COMPLETE"
 Enter
 Show
-Wait+Line@90s />$/
+Wait+Line@300s /ART_RENDER_COMPLETE/
 Sleep 3s
