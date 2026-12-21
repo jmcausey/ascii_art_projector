@@ -8,6 +8,7 @@ on:
       - "ascii_art_projector/**"
       - "scripts/**"
       - "screencast/**"
+      - "pyproject.toml"
       - ".github/workflows/screencast.yml"
 
 permissions:
@@ -33,18 +34,16 @@ jobs:
       - name: Fetch one random artwork
         run: ascii-art-projector --output RANDOM
 
-      - name: Install terminal recording tools
+      - name: Install terminal display tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg ttyd pv lolcat
+          sudo apt-get install -y pv lolcat
 
-      - name: Install VHS
-        run: |
-          go install github.com/charmbracelet/vhs@latest
-          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
-
-      - name: Render MP4
-        run: vhs screencast/project.tape
+      - name: Render MP4 with VHS
+        uses: charmbracelet/vhs-action@v3
+        with:
+          path: screencast/project.tape
+          version: latest
 
       - name: Upload MP4 artifact
         uses: actions/upload-artifact@v4
