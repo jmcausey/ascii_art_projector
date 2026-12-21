@@ -6,4 +6,5 @@ if [[ ! -s RANDOM ]]; then
     exit 1
 fi
 
+clear
 cat RANDOM | pv -qL "${ART_RATE:-30}" | lolcat
