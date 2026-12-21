@@ -7,4 +7,3 @@ if [[ ! -s RANDOM ]]; then
 fi
 
 cat RANDOM | pv -qL "${ART_RATE:-60}" | lolcat
-printf '\nArtwork render complete.\n'
