@@ -7,4 +7,13 @@ if [[ ! -s RANDOM ]]; then
 fi
 
 clear
-cat RANDOM | pv -qL "${ART_RATE:-30}" | lolcat
+cols=$(tput cols 2>/dev/null || printf '80')
+awk -v cols="$cols" '
+    { lines[NR] = $0; if (length($0) > widest) widest = length($0) }
+    END {
+        padding = int((cols - widest) / 2)
+        if (padding < 0) padding = 0
+        spaces = sprintf("%*s", padding, "")
+        for (i = 1; i <= NR; i++) print spaces lines[i]
+    }
+' RANDOM | pv -qL "${ART_RATE:-30}" | lolcat
