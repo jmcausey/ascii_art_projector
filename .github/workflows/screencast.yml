@@ -1,0 +1,56 @@
+name: Create terminal screencast
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "ascii_art_projector/**"
+      - "scripts/**"
+      - "screencast/**"
+      - ".github/workflows/screencast.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  screencast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Python package
+        run: python -m pip install .
+
+      - name: Fetch one random artwork
+        run: ascii-art-projector --output RANDOM
+
+      - name: Install terminal recording tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg ttyd pv ruby
+          sudo gem install lolcat
+
+      - name: Install VHS
+        run: |
+          go install github.com/charmbracelet/vhs@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Render MP4
+        run: vhs screencast/project.tape
+
+      - name: Upload MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ascii-art-projector-screencast
+          path: screencast/ascii-art-projector.mp4
+          if-no-files-found: error
+          retention-days: 14
