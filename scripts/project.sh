@@ -6,5 +6,5 @@ if [[ ! -s RANDOM ]]; then
     exit 1
 fi
 
-clear
-cat RANDOM | pv -qL "${ART_RATE:-30}" | lolcat ; sleep 3
+cat RANDOM | pv -qL "${ART_RATE:-60}" | lolcat
+printf '\nArtwork render complete.\n'
