@@ -16,4 +16,4 @@ awk -v cols="$cols" '
         spaces = sprintf("%*s", padding, "")
         for (i = 1; i <= NR; i++) print spaces lines[i]
     }
-' RANDOM | pv -qL "${ART_RATE:-30}" | lolcat
+' RANDOM | pv -qL "${ART_RATE:60}" | lolcat
