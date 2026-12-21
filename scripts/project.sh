@@ -7,5 +7,4 @@ if [[ ! -s RANDOM ]]; then
 fi
 
 clear
-cat RANDOM | pv -qL "${ART_RATE:-30}" | lolcat 
-sleep 3
+cat RANDOM | pv -qL "${ART_RATE:-30}" | lolcat ; sleep 3
